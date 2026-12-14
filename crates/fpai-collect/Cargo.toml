@@ -23,7 +23,7 @@ reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"
 # inotify on Linux, FSEvents on macOS. Only ever a latency optimisation — the
 # sweeper is what guarantees delivery, so a watcher that fails to register
 # degrades to interval-only rather than losing anything.
-notify = "8"
+notify = "9"
 # Epoch-millis to RFC3339 with microseconds. Hand-rolling civil date maths is
 # a silent-failure risk — a leap-year slip would put every event on the wrong
 # day with nothing to notice it — and this pulls no C code onto any of the
@@ -35,7 +35,7 @@ notify = "8"
 # A real libsqlite3 is not optional here: goose's sessions.db main file contains
 # ZERO tables, with all 1.25 MB of schema and rows in an uncheckpointed -wal.
 # Anything that parses the main file directly reads an empty database.
-rusqlite = { version = "0.40", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 time = { version = "0.3", default-features = false, features = ["std", "formatting", "macros"] }
 
 [dev-dependencies]
